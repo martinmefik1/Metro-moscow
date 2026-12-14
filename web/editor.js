@@ -21,7 +21,7 @@ floor.rotation.x=-Math.PI/2; floor.position.y=-.06; floor.receiveShadow=true; sc
 const root=new THREE.Group(); root.name='MMS_Station_Root'; scene.add(root);
 const transform=new TransformControls(camera,renderer.domElement); scene.add(transform.getHelper()); transform.setMode('translate');
 transform.addEventListener('dragging-changed',e=>orbit.enabled=!e.value);
-transform.addEventListener('objectChange',()=>{if(selected)dirty()});
+transform.addEventListener('objectChange',()=>{if(selected)$('saveStatus').textContent='● Есть изменения'});
 let selected=null, objects=[], drawing=false, drawPoints=[], drawLine=null, signalClock=0;
 const defs={
  platform:['Платформа',[120,.35,10],'#777e87'], wall:['Стена',[10,4,.35],'#b6b1a4'], column:['Колонна',[.65,3.8,.65],'#a7a9ad'],
