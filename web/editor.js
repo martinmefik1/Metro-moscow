@@ -38,6 +38,7 @@ function material(color,type='standard',rough=.75,metal=0){
 function mesh(g,color,type){const m=new THREE.Mesh(g,material(color,type));m.castShadow=true;m.receiveShadow=true;return m}
 function buildGeometry(type,size,meta={}){
  const [x,y,z]=size;
+ if(type==='column'){const g=new THREE.Group();const base=mesh(new THREE.BoxGeometry(.8,.65,.8),'#183f36');base.position.y=-2.075;g.add(base);const shaft=mesh(new THREE.BoxGeometry(.6,3.65,.6),'#e0ddd4');shaft.position.y=-.025;g.add(shaft);const stripe=mesh(new THREE.BoxGeometry(.1,2.75,.615),'#174d3e');stripe.position.set(.12,.03,.005);g.add(stripe);const cap=mesh(new THREE.BoxGeometry(.76,.5,.76),'#eeeae0');cap.position.y=2.05;g.add(cap);const arm=mesh(new THREE.BoxGeometry(1.35,.09,.12),'#6e7474','metal');arm.position.set(0,2.23,0);g.add(arm);[-.48,0,.48].forEach((v,i)=>{const globe=mesh(new THREE.SphereGeometry(.21,18,14),'#fff5d8','emissive');globe.position.set(v,2.43,.02);globe.userData.lightGlobe=true;g.add(globe)});return g}
  if(type==='sphere'){const m=mesh(new THREE.SphereGeometry(1,32,20),'#8996a6');m.scale.set(x/2,y/2,z/2);return m}
  if(type==='cylinder'){const m=mesh(new THREE.CylinderGeometry(1,1,1,32),'#8996a6');m.scale.set(x/2,y,z/2);return m}
  if(type==='cone'){const m=mesh(new THREE.ConeGeometry(.5,1,32),'#8996a6');m.scale.set(x,y,z);return m}
@@ -60,11 +61,12 @@ function setSignal(obj,state){
 function restoreTexture(obj,data){
  const loader=new THREE.TextureLoader();loader.load(data,t=>{t.colorSpace=THREE.SRGBColorSpace;obj.traverse(o=>{if(o.isMesh&&!o.userData.signalColor){o.material=new THREE.MeshStandardMaterial({color:0xffffff,map:t,roughness:obj.userData.roughness??.75,metalness:obj.userData.metalness??0})}})},undefined,e=>console.warn('Texture restore failed',e));
 }
+function addSignTexture(obj,text,size){if(!text)return;const c=document.createElement('canvas');c.width=1024;c.height=256;const ctx=c.getContext('2d');ctx.fillStyle='#152b3d';ctx.fillRect(0,0,c.width,c.height);ctx.strokeStyle='#c9d4dc';ctx.lineWidth=8;ctx.strokeRect(8,8,c.width-16,c.height-16);ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';let fs=74;ctx.font='bold '+fs+'px Arial';while(ctx.measureText(text).width>c.width-80&&fs>24){fs-=2;ctx.font='bold '+fs+'px Arial'}ctx.fillText(text,c.width/2,c.height/2);const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;const panel=new THREE.Mesh(new THREE.PlaneGeometry(size[0]*.92,size[1]*.72),new THREE.MeshBasicMaterial({map:tex,transparent:false,side:THREE.DoubleSide}));panel.position.z=size[2]/2+.012;panel.userData.generatedText=true;obj.add(panel)}
 function addObject(type,config={}){
  const d=defs[type]||defs.box,size=config.size||d[1],obj=buildGeometry(type,size,{customPoints:config.customPoints});
- obj.userData={id:config.id||'asset-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),type,label:config.label||d[0],size:[...size],color:config.color||d[2],materialType:config.materialType||'standard',roughness:config.roughness??.75,metalness:config.metalness??0,customPoints:config.customPoints||null,textureDataUrl:config.textureDataUrl||null,signal:config.signal|| (type==='signal'?{state:'red',mode:'manual',phase:0,remainingMs:3000,durationsMs:[3000,900,3000,900]}:null)};
+ obj.userData={id:config.id||'asset-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),type,label:config.label||d[0],size:[...size],color:config.color||d[2],materialType:config.materialType||'standard',roughness:config.roughness??.75,metalness:config.metalness??0,customPoints:config.customPoints||null,textureDataUrl:config.textureDataUrl||null,text:config.text||null,signal:config.signal|| (type==='signal'?{state:'red',mode:'manual',phase:0,remainingMs:3000,durationsMs:[3000,900,3000,900]}:null)};
  obj.name=obj.userData.label+' '+obj.userData.id;const p=config.position||[0,size[1]/2,0];obj.position.set(...p);if(config.rotation)obj.rotation.set(...config.rotation);if(config.scale)obj.scale.set(...config.scale);
- root.add(obj);objects.push(obj);if(config.color){obj.traverse(o=>{if(o.isMesh&&!o.userData.signalColor&&o.material?.color)o.material.color.set(config.color)})}if(obj.userData.signal)setSignal(obj,obj.userData.signal.state);if(obj.userData.textureDataUrl)restoreTexture(obj,obj.userData.textureDataUrl);if(!bulkLoading){select(obj);dirty()}return obj;
+ if(type==='sign'&&config.text)addSignTexture(obj,config.text,size);root.add(obj);objects.push(obj);if(config.color){obj.traverse(o=>{if(o.isMesh&&!o.userData.signalColor&&o.material?.color)o.material.color.set(config.color)})}if(obj.userData.signal)setSignal(obj,obj.userData.signal.state);if(obj.userData.textureDataUrl)restoreTexture(obj,obj.userData.textureDataUrl);if(!bulkLoading){select(obj);dirty()}return obj;
 }
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function xyz(prefix,v){return '<div class="fieldrow">'+['X','Y','Z'].map((a,i)=>'<div class="field"><label>'+a+'</label><input id="'+prefix+i+'" type="number" step=".1" value="'+Number(v[i]).toFixed(2)+'"></div>').join('')+'</div>'}
@@ -84,7 +86,7 @@ function applyTransform(){
  if(sz.some(v=>!Number.isFinite(v)||v<=0||v>2000)){toast('Размеры должны быть от 0 до 2000 м');return}
  selected.userData.label=$('objName').value||selected.userData.label;selected.userData.size=sz;selected.position.set(n('pos0'),n('pos1'),n('pos2'));
  const old=selected.children.slice();old.forEach(c=>{selected.remove(c);c.traverse?.(x=>{if(x.geometry)x.geometry.dispose()})});
- const geo=buildGeometry(selected.userData.type,sz,{customPoints:selected.userData.customPoints});selected.add(geo);selected.name=selected.userData.label+' '+selected.userData.id;
+ const geo=buildGeometry(selected.userData.type,sz,{customPoints:selected.userData.customPoints});selected.add(geo);if(selected.userData.type==='sign'&&selected.userData.text)addSignTexture(selected,selected.userData.text,sz);selected.name=selected.userData.label+' '+selected.userData.id;
  if(selected.userData.signal)setSignal(selected,selected.userData.signal.state);if(selected.userData.textureDataUrl)restoreTexture(selected,selected.userData.textureDataUrl);
  renderInspector();dirty();
 }
