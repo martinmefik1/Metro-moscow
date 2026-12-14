@@ -1,0 +1,4561 @@
+{
+  "format": "MMS-STATION",
+  "version": "1.2.0",
+  "unit": "meter",
+  "station": {
+    "name": "Бульвар Дмитрия Донского",
+    "platformLength": 180,
+    "platformWidth": 12
+  },
+  "referenceInfo": {
+    "modelName": "Бульвар Дмитрия Донского — реконструкция центрального двухъярусного станционного зала",
+    "modelVersion": "0.1-draft",
+    "accuracy": "Не является точной обмерной моделью 1:1. Проверенные параметры совмещены с явно отмеченными рабочими допущениями.",
+    "verified": {
+      "stationType": "двухъярусная колонная трёхпролётная станция мелкого заложения",
+      "depthMeters": 10,
+      "platformWidthMeters": 12,
+      "trackAxisSpacingMeters": 14.9,
+      "columnPitchMeters": 6,
+      "columnWidthMeters": 0.6,
+      "visibleStationSpace": "более 200 м",
+      "vestibules": 2,
+      "upperLevel": "пешеходные галереи над путями",
+      "materials": [
+        "мрамор Коелга",
+        "чёрный гранит Возрождение",
+        "мрамор Каррара",
+        "зелёный мрамор Верде Гватемала",
+        "гранит чёрного, серого и красного цветов",
+        "алюминиевый потолок Luxalon цвета слоновой кости"
+      ]
+    },
+    "workingEstimates": {
+      "platformLengthMeters": 180,
+      "stationEnvelopeLengthMeters": 210,
+      "hallClearHeightMeters": 5.4,
+      "galleryElevationMeters": 3.42,
+      "vestibuleFootprints": "условные габариты для визуального блокинга",
+      "sidePassages": "приближённые объёмы; требуется план/обмер",
+      "wallPositions": "приближённые; требуется план/обмер"
+    },
+    "included": [
+      "центральный островной зал",
+      "две галереи над путями",
+      "две колонные линии с шагом 6 м",
+      "типовая отделка стен и пола",
+      "светильники на колоннах",
+      "вестибюльные зоны и лестницы (черновая геометрия)",
+      "указатели и демонстрационные светофоры"
+    ],
+    "notIncluded": [
+      "точная планировка боковых платформ станции «Улица Старокачаловская»",
+      "точная трассировка подземных переходов",
+      "точные лестничные и эскалаторные узлы",
+      "точный профиль тоннелей и путевое развитие",
+      "обмерная длина платформы и строительные чертежи"
+    ]
+  },
+  "view": {
+    "cameraPosition": [
+      150,
+      135,
+      245
+    ],
+    "target": [
+      0,
+      2.2,
+      0
+    ]
+  },
+  "objects": [
+    {
+      "id": "bdd-0001",
+      "type": "platform",
+      "label": "Основная островная платформа · 12 м",
+      "size": [
+        180,
+        0.4,
+        12
+      ],
+      "position": [
+        0,
+        -0.2,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#777875"
+    },
+    {
+      "id": "bdd-0002",
+      "type": "box",
+      "label": "Полированный гранит · основной настил",
+      "size": [
+        179.8,
+        0.055,
+        11.8
+      ],
+      "position": [
+        0,
+        0.015,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#85847d"
+    },
+    {
+      "id": "bdd-0003",
+      "type": "box",
+      "label": "Полоса чёрного гранита · левая",
+      "size": [
+        180,
+        0.035,
+        0.28
+      ],
+      "position": [
+        -5.45,
+        0.06,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#27282b"
+    },
+    {
+      "id": "bdd-0004",
+      "type": "box",
+      "label": "Полоса чёрного гранита · правая",
+      "size": [
+        180,
+        0.035,
+        0.28
+      ],
+      "position": [
+        5.45,
+        0.06,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#27282b"
+    },
+    {
+      "id": "bdd-0005",
+      "type": "box",
+      "label": "Красная гранитная полоса · центральная",
+      "size": [
+        180,
+        0.035,
+        0.14
+      ],
+      "position": [
+        0,
+        0.065,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#8d3134"
+    },
+    {
+      "id": "bdd-0006",
+      "type": "box",
+      "label": "Поперечная красная вставка -72 м",
+      "size": [
+        0.18,
+        0.025,
+        11.8
+      ],
+      "position": [
+        0,
+        0.065,
+        -72
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#8f3034"
+    },
+    {
+      "id": "bdd-0007",
+      "type": "box",
+      "label": "Серая гранитная рамка -72 м",
+      "size": [
+        0.08,
+        0.025,
+        11.8
+      ],
+      "position": [
+        -0.42,
+        0.068,
+        -71.58
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#4a4b4b"
+    },
+    {
+      "id": "bdd-0008",
+      "type": "box",
+      "label": "Поперечная красная вставка -48 м",
+      "size": [
+        0.18,
+        0.025,
+        11.8
+      ],
+      "position": [
+        0,
+        0.065,
+        -48
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#8f3034"
+    },
+    {
+      "id": "bdd-0009",
+      "type": "box",
+      "label": "Серая гранитная рамка -48 м",
+      "size": [
+        0.08,
+        0.025,
+        11.8
+      ],
+      "position": [
+        -0.42,
+        0.068,
+        -47.58
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#4a4b4b"
+    },
+    {
+      "id": "bdd-0010",
+      "type": "box",
+      "label": "Поперечная красная вставка -24 м",
+      "size": [
+        0.18,
+        0.025,
+        11.8
+      ],
+      "position": [
+        0,
+        0.065,
+        -24
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#8f3034"
+    },
+    {
+      "id": "bdd-0011",
+      "type": "box",
+      "label": "Серая гранитная рамка -24 м",
+      "size": [
+        0.08,
+        0.025,
+        11.8
+      ],
+      "position": [
+        -0.42,
+        0.068,
+        -23.58
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#4a4b4b"
+    },
+    {
+      "id": "bdd-0012",
+      "type": "box",
+      "label": "Поперечная красная вставка 0 м",
+      "size": [
+        0.18,
+        0.025,
+        11.8
+      ],
+      "position": [
+        0,
+        0.065,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#8f3034"
+    },
+    {
+      "id": "bdd-0013",
+      "type": "box",
+      "label": "Серая гранитная рамка 0 м",
+      "size": [
+        0.08,
+        0.025,
+        11.8
+      ],
+      "position": [
+        -0.42,
+        0.068,
+        0.42
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#4a4b4b"
+    },
+    {
+      "id": "bdd-0014",
+      "type": "box",
+      "label": "Поперечная красная вставка 24 м",
+      "size": [
+        0.18,
+        0.025,
+        11.8
+      ],
+      "position": [
+        0,
+        0.065,
+        24
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#8f3034"
+    },
+    {
+      "id": "bdd-0015",
+      "type": "box",
+      "label": "Серая гранитная рамка 24 м",
+      "size": [
+        0.08,
+        0.025,
+        11.8
+      ],
+      "position": [
+        -0.42,
+        0.068,
+        24.42
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#4a4b4b"
+    },
+    {
+      "id": "bdd-0016",
+      "type": "box",
+      "label": "Поперечная красная вставка 48 м",
+      "size": [
+        0.18,
+        0.025,
+        11.8
+      ],
+      "position": [
+        0,
+        0.065,
+        48
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#8f3034"
+    },
+    {
+      "id": "bdd-0017",
+      "type": "box",
+      "label": "Серая гранитная рамка 48 м",
+      "size": [
+        0.08,
+        0.025,
+        11.8
+      ],
+      "position": [
+        -0.42,
+        0.068,
+        48.42
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#4a4b4b"
+    },
+    {
+      "id": "bdd-0018",
+      "type": "box",
+      "label": "Поперечная красная вставка 72 м",
+      "size": [
+        0.18,
+        0.025,
+        11.8
+      ],
+      "position": [
+        0,
+        0.065,
+        72
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#8f3034"
+    },
+    {
+      "id": "bdd-0019",
+      "type": "box",
+      "label": "Серая гранитная рамка 72 м",
+      "size": [
+        0.08,
+        0.025,
+        11.8
+      ],
+      "position": [
+        -0.42,
+        0.068,
+        72.42
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#4a4b4b"
+    },
+    {
+      "id": "bdd-0020",
+      "type": "box",
+      "label": "Балластное основание пути А",
+      "size": [
+        184,
+        0.22,
+        2.7
+      ],
+      "position": [
+        -7.45,
+        -0.36,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#34383d"
+    },
+    {
+      "id": "bdd-0021",
+      "type": "track",
+      "label": "Путь А · ось -7.45 м",
+      "size": [
+        184,
+        0.12,
+        1.6
+      ],
+      "position": [
+        -7.45,
+        -0.43,
+        0
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "color": "#7f898e",
+      "materialType": "metal",
+      "roughness": 0.28,
+      "metalness": 0.8
+    },
+    {
+      "id": "bdd-0022",
+      "type": "lamp",
+      "label": "Линейный светильник над путём А",
+      "size": [
+        184,
+        0.12,
+        0.18
+      ],
+      "position": [
+        -7.45,
+        2.55,
+        0
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "color": "#fff0c5"
+    },
+    {
+      "id": "bdd-0023",
+      "type": "box",
+      "label": "Балластное основание пути Б",
+      "size": [
+        184,
+        0.22,
+        2.7
+      ],
+      "position": [
+        7.45,
+        -0.36,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#34383d"
+    },
+    {
+      "id": "bdd-0024",
+      "type": "track",
+      "label": "Путь Б · ось 7.45 м",
+      "size": [
+        184,
+        0.12,
+        1.6
+      ],
+      "position": [
+        7.45,
+        -0.43,
+        0
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "color": "#7f898e",
+      "materialType": "metal",
+      "roughness": 0.28,
+      "metalness": 0.8
+    },
+    {
+      "id": "bdd-0025",
+      "type": "lamp",
+      "label": "Линейный светильник над путём Б",
+      "size": [
+        184,
+        0.12,
+        0.18
+      ],
+      "position": [
+        7.45,
+        2.55,
+        0
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "color": "#fff0c5"
+    },
+    {
+      "id": "bdd-0026",
+      "type": "box",
+      "label": "Надпутевая пешеходная галерея А",
+      "size": [
+        184,
+        0.28,
+        3.7
+      ],
+      "position": [
+        -7.45,
+        3.42,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#8f918e"
+    },
+    {
+      "id": "bdd-0027",
+      "type": "box",
+      "label": "Парапет наружный галереи А",
+      "size": [
+        184,
+        1.08,
+        0.12
+      ],
+      "position": [
+        -9.25,
+        4.08,
+        0
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "color": "#aab0ad",
+      "materialType": "metal",
+      "roughness": 0.38,
+      "metalness": 0.65
+    },
+    {
+      "id": "bdd-0028",
+      "type": "box",
+      "label": "Поручень наружный галереи А",
+      "size": [
+        184,
+        0.09,
+        0.09
+      ],
+      "position": [
+        -9.25,
+        4.68,
+        0
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "color": "#b7bcb9",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0029",
+      "type": "box",
+      "label": "Стойка ограждения А · -90 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        -9.25,
+        4.08,
+        -90
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0030",
+      "type": "box",
+      "label": "Стойка ограждения А · -84 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        -9.25,
+        4.08,
+        -84
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0031",
+      "type": "box",
+      "label": "Стойка ограждения А · -78 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        -9.25,
+        4.08,
+        -78
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0032",
+      "type": "box",
+      "label": "Стойка ограждения А · -72 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        -9.25,
+        4.08,
+        -72
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0033",
+      "type": "box",
+      "label": "Стойка ограждения А · -66 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        -9.25,
+        4.08,
+        -66
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0034",
+      "type": "box",
+      "label": "Стойка ограждения А · -60 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        -9.25,
+        4.08,
+        -60
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0035",
+      "type": "box",
+      "label": "Стойка ограждения А · -54 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        -9.25,
+        4.08,
+        -54
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0036",
+      "type": "box",
+      "label": "Стойка ограждения А · -48 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        -9.25,
+        4.08,
+        -48
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0037",
+      "type": "box",
+      "label": "Стойка ограждения А · -42 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        -9.25,
+        4.08,
+        -42
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0038",
+      "type": "box",
+      "label": "Стойка ограждения А · -36 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        -9.25,
+        4.08,
+        -36
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0039",
+      "type": "box",
+      "label": "Стойка ограждения А · -30 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        -9.25,
+        4.08,
+        -30
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0040",
+      "type": "box",
+      "label": "Стойка ограждения А · -24 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        -9.25,
+        4.08,
+        -24
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0041",
+      "type": "box",
+      "label": "Стойка ограждения А · -18 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        -9.25,
+        4.08,
+        -18
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0042",
+      "type": "box",
+      "label": "Стойка ограждения А · -12 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        -9.25,
+        4.08,
+        -12
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0043",
+      "type": "box",
+      "label": "Стойка ограждения А · -6 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        -9.25,
+        4.08,
+        -6
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0044",
+      "type": "box",
+      "label": "Стойка ограждения А · 0 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        -9.25,
+        4.08,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0045",
+      "type": "box",
+      "label": "Стойка ограждения А · 6 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        -9.25,
+        4.08,
+        6
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0046",
+      "type": "box",
+      "label": "Стойка ограждения А · 12 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        -9.25,
+        4.08,
+        12
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0047",
+      "type": "box",
+      "label": "Стойка ограждения А · 18 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        -9.25,
+        4.08,
+        18
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0048",
+      "type": "box",
+      "label": "Стойка ограждения А · 24 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        -9.25,
+        4.08,
+        24
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0049",
+      "type": "box",
+      "label": "Стойка ограждения А · 30 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        -9.25,
+        4.08,
+        30
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0050",
+      "type": "box",
+      "label": "Стойка ограждения А · 36 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        -9.25,
+        4.08,
+        36
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0051",
+      "type": "box",
+      "label": "Стойка ограждения А · 42 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        -9.25,
+        4.08,
+        42
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0052",
+      "type": "box",
+      "label": "Стойка ограждения А · 48 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        -9.25,
+        4.08,
+        48
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0053",
+      "type": "box",
+      "label": "Стойка ограждения А · 54 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        -9.25,
+        4.08,
+        54
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0054",
+      "type": "box",
+      "label": "Стойка ограждения А · 60 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        -9.25,
+        4.08,
+        60
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0055",
+      "type": "box",
+      "label": "Стойка ограждения А · 66 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        -9.25,
+        4.08,
+        66
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0056",
+      "type": "box",
+      "label": "Стойка ограждения А · 72 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        -9.25,
+        4.08,
+        72
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0057",
+      "type": "box",
+      "label": "Стойка ограждения А · 78 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        -9.25,
+        4.08,
+        78
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0058",
+      "type": "box",
+      "label": "Стойка ограждения А · 84 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        -9.25,
+        4.08,
+        84
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0059",
+      "type": "box",
+      "label": "Стойка ограждения А · 90 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        -9.25,
+        4.08,
+        90
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0060",
+      "type": "box",
+      "label": "Надпутевая пешеходная галерея Б",
+      "size": [
+        184,
+        0.28,
+        3.7
+      ],
+      "position": [
+        7.45,
+        3.42,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#8f918e"
+    },
+    {
+      "id": "bdd-0061",
+      "type": "box",
+      "label": "Парапет наружный галереи Б",
+      "size": [
+        184,
+        1.08,
+        0.12
+      ],
+      "position": [
+        9.25,
+        4.08,
+        0
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "color": "#aab0ad",
+      "materialType": "metal",
+      "roughness": 0.38,
+      "metalness": 0.65
+    },
+    {
+      "id": "bdd-0062",
+      "type": "box",
+      "label": "Поручень наружный галереи Б",
+      "size": [
+        184,
+        0.09,
+        0.09
+      ],
+      "position": [
+        9.25,
+        4.68,
+        0
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "color": "#b7bcb9",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0063",
+      "type": "box",
+      "label": "Стойка ограждения Б · -90 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        9.25,
+        4.08,
+        -90
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0064",
+      "type": "box",
+      "label": "Стойка ограждения Б · -84 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        9.25,
+        4.08,
+        -84
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0065",
+      "type": "box",
+      "label": "Стойка ограждения Б · -78 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        9.25,
+        4.08,
+        -78
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0066",
+      "type": "box",
+      "label": "Стойка ограждения Б · -72 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        9.25,
+        4.08,
+        -72
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0067",
+      "type": "box",
+      "label": "Стойка ограждения Б · -66 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        9.25,
+        4.08,
+        -66
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0068",
+      "type": "box",
+      "label": "Стойка ограждения Б · -60 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        9.25,
+        4.08,
+        -60
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0069",
+      "type": "box",
+      "label": "Стойка ограждения Б · -54 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        9.25,
+        4.08,
+        -54
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0070",
+      "type": "box",
+      "label": "Стойка ограждения Б · -48 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        9.25,
+        4.08,
+        -48
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0071",
+      "type": "box",
+      "label": "Стойка ограждения Б · -42 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        9.25,
+        4.08,
+        -42
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0072",
+      "type": "box",
+      "label": "Стойка ограждения Б · -36 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        9.25,
+        4.08,
+        -36
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0073",
+      "type": "box",
+      "label": "Стойка ограждения Б · -30 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        9.25,
+        4.08,
+        -30
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0074",
+      "type": "box",
+      "label": "Стойка ограждения Б · -24 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        9.25,
+        4.08,
+        -24
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0075",
+      "type": "box",
+      "label": "Стойка ограждения Б · -18 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        9.25,
+        4.08,
+        -18
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0076",
+      "type": "box",
+      "label": "Стойка ограждения Б · -12 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        9.25,
+        4.08,
+        -12
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0077",
+      "type": "box",
+      "label": "Стойка ограждения Б · -6 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        9.25,
+        4.08,
+        -6
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0078",
+      "type": "box",
+      "label": "Стойка ограждения Б · 0 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        9.25,
+        4.08,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0079",
+      "type": "box",
+      "label": "Стойка ограждения Б · 6 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        9.25,
+        4.08,
+        6
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0080",
+      "type": "box",
+      "label": "Стойка ограждения Б · 12 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        9.25,
+        4.08,
+        12
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0081",
+      "type": "box",
+      "label": "Стойка ограждения Б · 18 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        9.25,
+        4.08,
+        18
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0082",
+      "type": "box",
+      "label": "Стойка ограждения Б · 24 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        9.25,
+        4.08,
+        24
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0083",
+      "type": "box",
+      "label": "Стойка ограждения Б · 30 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        9.25,
+        4.08,
+        30
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0084",
+      "type": "box",
+      "label": "Стойка ограждения Б · 36 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        9.25,
+        4.08,
+        36
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0085",
+      "type": "box",
+      "label": "Стойка ограждения Б · 42 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        9.25,
+        4.08,
+        42
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0086",
+      "type": "box",
+      "label": "Стойка ограждения Б · 48 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        9.25,
+        4.08,
+        48
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0087",
+      "type": "box",
+      "label": "Стойка ограждения Б · 54 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        9.25,
+        4.08,
+        54
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0088",
+      "type": "box",
+      "label": "Стойка ограждения Б · 60 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        9.25,
+        4.08,
+        60
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0089",
+      "type": "box",
+      "label": "Стойка ограждения Б · 66 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        9.25,
+        4.08,
+        66
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0090",
+      "type": "box",
+      "label": "Стойка ограждения Б · 72 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        9.25,
+        4.08,
+        72
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0091",
+      "type": "box",
+      "label": "Стойка ограждения Б · 78 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        9.25,
+        4.08,
+        78
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0092",
+      "type": "box",
+      "label": "Стойка ограждения Б · 84 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        9.25,
+        4.08,
+        84
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0093",
+      "type": "box",
+      "label": "Стойка ограждения Б · 90 м",
+      "size": [
+        0.07,
+        1.05,
+        0.07
+      ],
+      "position": [
+        9.25,
+        4.08,
+        90
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#aeb6b5",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0094",
+      "type": "wall",
+      "label": "Боковая стена · мрамор Коелга А",
+      "size": [
+        210,
+        5.25,
+        0.28
+      ],
+      "position": [
+        -13.35,
+        2.72,
+        0
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "color": "#ddd9ce"
+    },
+    {
+      "id": "bdd-0095",
+      "type": "box",
+      "label": "Нижний пояс · гранит Возрождение А",
+      "size": [
+        210,
+        1.12,
+        0.34
+      ],
+      "position": [
+        -13.23,
+        0.72,
+        0
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "color": "#28292b"
+    },
+    {
+      "id": "bdd-0096",
+      "type": "box",
+      "label": "Верхний металлический профиль А",
+      "size": [
+        210,
+        0.08,
+        0.12
+      ],
+      "position": [
+        -13.17,
+        4.95,
+        0
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "color": "#a7aaa6",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0097",
+      "type": "wall",
+      "label": "Боковая стена · мрамор Коелга Б",
+      "size": [
+        210,
+        5.25,
+        0.28
+      ],
+      "position": [
+        13.35,
+        2.72,
+        0
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "color": "#ddd9ce"
+    },
+    {
+      "id": "bdd-0098",
+      "type": "box",
+      "label": "Нижний пояс · гранит Возрождение Б",
+      "size": [
+        210,
+        1.12,
+        0.34
+      ],
+      "position": [
+        13.23,
+        0.72,
+        0
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "color": "#28292b"
+    },
+    {
+      "id": "bdd-0099",
+      "type": "box",
+      "label": "Верхний металлический профиль Б",
+      "size": [
+        210,
+        0.08,
+        0.12
+      ],
+      "position": [
+        13.17,
+        4.95,
+        0
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "color": "#a7aaa6",
+      "materialType": "metal",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    {
+      "id": "bdd-0100",
+      "type": "ceiling",
+      "label": "Подшивной потолок Luxalon · цвет слоновой кости",
+      "size": [
+        210,
+        0.28,
+        27
+      ],
+      "position": [
+        0,
+        5.55,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#d5ceb2"
+    },
+    {
+      "id": "bdd-0101",
+      "type": "lamp",
+      "label": "Встроенная потолочная световая линия -11.3",
+      "size": [
+        198,
+        0.08,
+        0.16
+      ],
+      "position": [
+        -11.3,
+        5.34,
+        0
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "color": "#fff2c9"
+    },
+    {
+      "id": "bdd-0102",
+      "type": "lamp",
+      "label": "Встроенная потолочная световая линия -3.6",
+      "size": [
+        198,
+        0.08,
+        0.16
+      ],
+      "position": [
+        -3.6,
+        5.34,
+        0
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "color": "#fff2c9"
+    },
+    {
+      "id": "bdd-0103",
+      "type": "lamp",
+      "label": "Встроенная потолочная световая линия 3.6",
+      "size": [
+        198,
+        0.08,
+        0.16
+      ],
+      "position": [
+        3.6,
+        5.34,
+        0
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "color": "#fff2c9"
+    },
+    {
+      "id": "bdd-0104",
+      "type": "lamp",
+      "label": "Встроенная потолочная световая линия 11.3",
+      "size": [
+        198,
+        0.08,
+        0.16
+      ],
+      "position": [
+        11.3,
+        5.34,
+        0
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "color": "#fff2c9"
+    },
+    {
+      "id": "bdd-0105",
+      "type": "column",
+      "label": "Колонна западный ряд · -102 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        -102
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0106",
+      "type": "column",
+      "label": "Колонна западный ряд ·  -96 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        -96
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0107",
+      "type": "column",
+      "label": "Колонна западный ряд ·  -90 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        -90
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0108",
+      "type": "column",
+      "label": "Колонна западный ряд ·  -84 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        -84
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0109",
+      "type": "column",
+      "label": "Колонна западный ряд ·  -78 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        -78
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0110",
+      "type": "column",
+      "label": "Колонна западный ряд ·  -72 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        -72
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0111",
+      "type": "column",
+      "label": "Колонна западный ряд ·  -66 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        -66
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0112",
+      "type": "column",
+      "label": "Колонна западный ряд ·  -60 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        -60
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0113",
+      "type": "column",
+      "label": "Колонна западный ряд ·  -54 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        -54
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0114",
+      "type": "column",
+      "label": "Колонна западный ряд ·  -48 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        -48
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0115",
+      "type": "column",
+      "label": "Колонна западный ряд ·  -42 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        -42
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0116",
+      "type": "column",
+      "label": "Колонна западный ряд ·  -36 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        -36
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0117",
+      "type": "column",
+      "label": "Колонна западный ряд ·  -30 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        -30
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0118",
+      "type": "column",
+      "label": "Колонна западный ряд ·  -24 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        -24
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0119",
+      "type": "column",
+      "label": "Колонна западный ряд ·  -18 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        -18
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0120",
+      "type": "column",
+      "label": "Колонна западный ряд ·  -12 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        -12
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0121",
+      "type": "column",
+      "label": "Колонна западный ряд ·   -6 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        -6
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0122",
+      "type": "column",
+      "label": "Колонна западный ряд ·    0 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0123",
+      "type": "column",
+      "label": "Колонна западный ряд ·    6 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        6
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0124",
+      "type": "column",
+      "label": "Колонна западный ряд ·   12 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        12
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0125",
+      "type": "column",
+      "label": "Колонна западный ряд ·   18 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        18
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0126",
+      "type": "column",
+      "label": "Колонна западный ряд ·   24 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        24
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0127",
+      "type": "column",
+      "label": "Колонна западный ряд ·   30 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        30
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0128",
+      "type": "column",
+      "label": "Колонна западный ряд ·   36 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        36
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0129",
+      "type": "column",
+      "label": "Колонна западный ряд ·   42 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        42
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0130",
+      "type": "column",
+      "label": "Колонна западный ряд ·   48 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        48
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0131",
+      "type": "column",
+      "label": "Колонна западный ряд ·   54 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        54
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0132",
+      "type": "column",
+      "label": "Колонна западный ряд ·   60 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        60
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0133",
+      "type": "column",
+      "label": "Колонна западный ряд ·   66 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        66
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0134",
+      "type": "column",
+      "label": "Колонна западный ряд ·   72 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        72
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0135",
+      "type": "column",
+      "label": "Колонна западный ряд ·   78 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        78
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0136",
+      "type": "column",
+      "label": "Колонна западный ряд ·   84 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        84
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0137",
+      "type": "column",
+      "label": "Колонна западный ряд ·   90 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        90
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0138",
+      "type": "column",
+      "label": "Колонна западный ряд ·   96 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        96
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0139",
+      "type": "column",
+      "label": "Колонна западный ряд ·  102 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        -5.65,
+        2.4,
+        102
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0140",
+      "type": "column",
+      "label": "Колонна восточный ряд · -102 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        -102
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0141",
+      "type": "column",
+      "label": "Колонна восточный ряд ·  -96 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        -96
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0142",
+      "type": "column",
+      "label": "Колонна восточный ряд ·  -90 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        -90
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0143",
+      "type": "column",
+      "label": "Колонна восточный ряд ·  -84 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        -84
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0144",
+      "type": "column",
+      "label": "Колонна восточный ряд ·  -78 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        -78
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0145",
+      "type": "column",
+      "label": "Колонна восточный ряд ·  -72 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        -72
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0146",
+      "type": "column",
+      "label": "Колонна восточный ряд ·  -66 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        -66
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0147",
+      "type": "column",
+      "label": "Колонна восточный ряд ·  -60 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        -60
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0148",
+      "type": "column",
+      "label": "Колонна восточный ряд ·  -54 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        -54
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0149",
+      "type": "column",
+      "label": "Колонна восточный ряд ·  -48 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        -48
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0150",
+      "type": "column",
+      "label": "Колонна восточный ряд ·  -42 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        -42
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0151",
+      "type": "column",
+      "label": "Колонна восточный ряд ·  -36 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        -36
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0152",
+      "type": "column",
+      "label": "Колонна восточный ряд ·  -30 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        -30
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0153",
+      "type": "column",
+      "label": "Колонна восточный ряд ·  -24 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        -24
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0154",
+      "type": "column",
+      "label": "Колонна восточный ряд ·  -18 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        -18
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0155",
+      "type": "column",
+      "label": "Колонна восточный ряд ·  -12 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        -12
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0156",
+      "type": "column",
+      "label": "Колонна восточный ряд ·   -6 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        -6
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0157",
+      "type": "column",
+      "label": "Колонна восточный ряд ·    0 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0158",
+      "type": "column",
+      "label": "Колонна восточный ряд ·    6 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        6
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0159",
+      "type": "column",
+      "label": "Колонна восточный ряд ·   12 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        12
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0160",
+      "type": "column",
+      "label": "Колонна восточный ряд ·   18 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        18
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0161",
+      "type": "column",
+      "label": "Колонна восточный ряд ·   24 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        24
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0162",
+      "type": "column",
+      "label": "Колонна восточный ряд ·   30 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        30
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0163",
+      "type": "column",
+      "label": "Колонна восточный ряд ·   36 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        36
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0164",
+      "type": "column",
+      "label": "Колонна восточный ряд ·   42 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        42
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0165",
+      "type": "column",
+      "label": "Колонна восточный ряд ·   48 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        48
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0166",
+      "type": "column",
+      "label": "Колонна восточный ряд ·   54 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        54
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0167",
+      "type": "column",
+      "label": "Колонна восточный ряд ·   60 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        60
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0168",
+      "type": "column",
+      "label": "Колонна восточный ряд ·   66 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        66
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0169",
+      "type": "column",
+      "label": "Колонна восточный ряд ·   72 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        72
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0170",
+      "type": "column",
+      "label": "Колонна восточный ряд ·   78 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        78
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0171",
+      "type": "column",
+      "label": "Колонна восточный ряд ·   84 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        84
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0172",
+      "type": "column",
+      "label": "Колонна восточный ряд ·   90 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        90
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0173",
+      "type": "column",
+      "label": "Колонна восточный ряд ·   96 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        96
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0174",
+      "type": "column",
+      "label": "Колонна восточный ряд ·  102 м",
+      "size": [
+        0.6,
+        4.8,
+        0.6
+      ],
+      "position": [
+        5.65,
+        2.4,
+        102
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0175",
+      "type": "platform",
+      "label": "Площадка вестибюля северного · черновой габарит",
+      "size": [
+        26,
+        0.35,
+        18
+      ],
+      "position": [
+        0,
+        -0.18,
+        -98
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#777875"
+    },
+    {
+      "id": "bdd-0176",
+      "type": "box",
+      "label": "Пол вестибюля северного",
+      "size": [
+        25.8,
+        0.05,
+        17.8
+      ],
+      "position": [
+        0,
+        0.02,
+        -98
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#85847d"
+    },
+    {
+      "id": "bdd-0177",
+      "type": "wall",
+      "label": "Торцевая стена вестибюля северного",
+      "size": [
+        25,
+        4.8,
+        0.3
+      ],
+      "position": [
+        0,
+        2.4,
+        -108
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#ddd9ce"
+    },
+    {
+      "id": "bdd-0178",
+      "type": "stairs",
+      "label": "Лестничный сход северный · левый",
+      "size": [
+        5.5,
+        2.4,
+        3.2
+      ],
+      "position": [
+        -5.4,
+        1.2,
+        -96
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "color": "#a9a59c"
+    },
+    {
+      "id": "bdd-0179",
+      "type": "stairs",
+      "label": "Лестничный сход северный · правый",
+      "size": [
+        5.5,
+        2.4,
+        3.2
+      ],
+      "position": [
+        5.4,
+        1.2,
+        -96
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "color": "#a9a59c"
+    },
+    {
+      "id": "bdd-0180",
+      "type": "sign",
+      "label": "Название станции · северный вестибюль",
+      "size": [
+        7,
+        0.9,
+        0.18
+      ],
+      "position": [
+        0,
+        4,
+        -106
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "color": "#21354a",
+      "text": "БУЛЬВАР ДМИТРИЯ ДОНСКОГО"
+    },
+    {
+      "id": "bdd-0181",
+      "type": "sign",
+      "label": "Указатель перехода · северный вестибюль",
+      "size": [
+        5,
+        0.65,
+        0.16
+      ],
+      "position": [
+        0,
+        3.25,
+        -100
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "color": "#233c52",
+      "text": "ПЕРЕХОД / ВЫХОД В ГОРОД"
+    },
+    {
+      "id": "bdd-0182",
+      "type": "platform",
+      "label": "Площадка вестибюля южного · черновой габарит",
+      "size": [
+        26,
+        0.35,
+        18
+      ],
+      "position": [
+        0,
+        -0.18,
+        98
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#777875"
+    },
+    {
+      "id": "bdd-0183",
+      "type": "box",
+      "label": "Пол вестибюля южного",
+      "size": [
+        25.8,
+        0.05,
+        17.8
+      ],
+      "position": [
+        0,
+        0.02,
+        98
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#85847d"
+    },
+    {
+      "id": "bdd-0184",
+      "type": "wall",
+      "label": "Торцевая стена вестибюля южного",
+      "size": [
+        25,
+        4.8,
+        0.3
+      ],
+      "position": [
+        0,
+        2.4,
+        108
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#ddd9ce"
+    },
+    {
+      "id": "bdd-0185",
+      "type": "stairs",
+      "label": "Лестничный сход южный · левый",
+      "size": [
+        5.5,
+        2.4,
+        3.2
+      ],
+      "position": [
+        -5.4,
+        1.2,
+        96
+      ],
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "color": "#a9a59c"
+    },
+    {
+      "id": "bdd-0186",
+      "type": "stairs",
+      "label": "Лестничный сход южный · правый",
+      "size": [
+        5.5,
+        2.4,
+        3.2
+      ],
+      "position": [
+        5.4,
+        1.2,
+        96
+      ],
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "color": "#a9a59c"
+    },
+    {
+      "id": "bdd-0187",
+      "type": "sign",
+      "label": "Название станции · южный вестибюль",
+      "size": [
+        7,
+        0.9,
+        0.18
+      ],
+      "position": [
+        0,
+        4,
+        106
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#21354a",
+      "text": "БУЛЬВАР ДМИТРИЯ ДОНСКОГО"
+    },
+    {
+      "id": "bdd-0188",
+      "type": "sign",
+      "label": "Указатель перехода · южный вестибюль",
+      "size": [
+        5,
+        0.65,
+        0.16
+      ],
+      "position": [
+        0,
+        3.25,
+        100
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#233c52",
+      "text": "ПЕРЕХОД / ВЫХОД В ГОРОД"
+    },
+    {
+      "id": "bdd-0189",
+      "type": "box",
+      "label": "Подземный переход · боковая галерея А",
+      "size": [
+        7,
+        0.28,
+        24
+      ],
+      "position": [
+        -17,
+        -0.16,
+        -2
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#777875"
+    },
+    {
+      "id": "bdd-0190",
+      "type": "wall",
+      "label": "Стена перехода А",
+      "size": [
+        24,
+        3.4,
+        0.25
+      ],
+      "position": [
+        -20,
+        1.7,
+        -2
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "color": "#d6d2c8"
+    },
+    {
+      "id": "bdd-0191",
+      "type": "box",
+      "label": "Подземный переход · боковая галерея Б",
+      "size": [
+        7,
+        0.28,
+        24
+      ],
+      "position": [
+        17,
+        -0.16,
+        2
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#777875"
+    },
+    {
+      "id": "bdd-0192",
+      "type": "wall",
+      "label": "Стена перехода Б",
+      "size": [
+        24,
+        3.4,
+        0.25
+      ],
+      "position": [
+        20,
+        1.7,
+        2
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "color": "#d6d2c8"
+    },
+    {
+      "id": "bdd-0193",
+      "type": "bench",
+      "label": "Скамейка платформы -72 м",
+      "size": [
+        2.4,
+        0.55,
+        0.6
+      ],
+      "position": [
+        -3.8,
+        0.32,
+        -72
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0194",
+      "type": "bench",
+      "label": "Скамейка платформы -72 м · противоположная",
+      "size": [
+        2.4,
+        0.55,
+        0.6
+      ],
+      "position": [
+        3.8,
+        0.32,
+        -72
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0195",
+      "type": "bench",
+      "label": "Скамейка платформы -36 м",
+      "size": [
+        2.4,
+        0.55,
+        0.6
+      ],
+      "position": [
+        -3.8,
+        0.32,
+        -36
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0196",
+      "type": "bench",
+      "label": "Скамейка платформы -36 м · противоположная",
+      "size": [
+        2.4,
+        0.55,
+        0.6
+      ],
+      "position": [
+        3.8,
+        0.32,
+        -36
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0197",
+      "type": "bench",
+      "label": "Скамейка платформы 36 м",
+      "size": [
+        2.4,
+        0.55,
+        0.6
+      ],
+      "position": [
+        -3.8,
+        0.32,
+        36
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0198",
+      "type": "bench",
+      "label": "Скамейка платформы 36 м · противоположная",
+      "size": [
+        2.4,
+        0.55,
+        0.6
+      ],
+      "position": [
+        3.8,
+        0.32,
+        36
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0199",
+      "type": "bench",
+      "label": "Скамейка платформы 72 м",
+      "size": [
+        2.4,
+        0.55,
+        0.6
+      ],
+      "position": [
+        -3.8,
+        0.32,
+        72
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0200",
+      "type": "bench",
+      "label": "Скамейка платформы 72 м · противоположная",
+      "size": [
+        2.4,
+        0.55,
+        0.6
+      ],
+      "position": [
+        3.8,
+        0.32,
+        72
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ]
+    },
+    {
+      "id": "bdd-0201",
+      "type": "sign",
+      "label": "Маршрутный указатель -78 м",
+      "size": [
+        3.6,
+        0.75,
+        0.16
+      ],
+      "position": [
+        0,
+        4.85,
+        -78
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#24384c",
+      "text": "СЕРПУХОВСКО-ТимирЯЗЕВСКАЯ"
+    },
+    {
+      "id": "bdd-0202",
+      "type": "sign",
+      "label": "Маршрутный указатель 0 м",
+      "size": [
+        3.6,
+        0.75,
+        0.16
+      ],
+      "position": [
+        0,
+        4.85,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#24384c",
+      "text": "СЕРПУХОВСКО-ТимирЯЗЕВСКАЯ"
+    },
+    {
+      "id": "bdd-0203",
+      "type": "sign",
+      "label": "Маршрутный указатель 78 м",
+      "size": [
+        3.6,
+        0.75,
+        0.16
+      ],
+      "position": [
+        0,
+        4.85,
+        78
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#24384c",
+      "text": "СЕРПУХОВСКО-ТимирЯЗЕВСКАЯ"
+    },
+    {
+      "id": "bdd-0204",
+      "type": "sign",
+      "label": "Указатель пересадки на Бутовскую линию",
+      "size": [
+        4.8,
+        0.75,
+        0.16
+      ],
+      "position": [
+        0,
+        4.8,
+        86
+      ],
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "color": "#24384c",
+      "text": "УЛИЦА СТАРОКАЧАЛОВСКАЯ"
+    },
+    {
+      "id": "bdd-0205",
+      "type": "signal",
+      "label": "Светофор подхода северный",
+      "size": [
+        0.8,
+        2.5,
+        0.65
+      ],
+      "position": [
+        -7.45,
+        1.25,
+        -91
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "signal": {
+        "state": "red",
+        "mode": "manual",
+        "phase": 0,
+        "remainingMs": 3000,
+        "durationsMs": [
+          3000,
+          900,
+          3000,
+          900
+        ]
+      }
+    },
+    {
+      "id": "bdd-0206",
+      "type": "signal",
+      "label": "Светофор подхода южный",
+      "size": [
+        0.8,
+        2.5,
+        0.65
+      ],
+      "position": [
+        7.45,
+        1.25,
+        91
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "signal": {
+        "state": "red",
+        "mode": "manual",
+        "phase": 0,
+        "remainingMs": 3000,
+        "durationsMs": [
+          3000,
+          900,
+          3000,
+          900
+        ]
+      }
+    }
+  ]
+}
