@@ -21,6 +21,7 @@ floor.rotation.x=-Math.PI/2; floor.position.y=-.06; floor.receiveShadow=true; sc
 const root=new THREE.Group(); root.name='MMS_Station_Root'; scene.add(root);
 const transform=new TransformControls(camera,renderer.domElement); scene.add(transform.getHelper()); transform.setMode('translate');
 transform.addEventListener('dragging-changed',e=>orbit.enabled=!e.value);
+transform.addEventListener('objectChange',()=>{if(selected)dirty()});
 let selected=null, objects=[], drawing=false, drawPoints=[], drawLine=null, signalClock=0;
 const defs={
  platform:['Платформа',[120,.35,10],'#777e87'], wall:['Стена',[10,4,.35],'#b6b1a4'], column:['Колонна',[.65,3.8,.65],'#a7a9ad'],
@@ -38,7 +39,7 @@ function mesh(g,color,type){const m=new THREE.Mesh(g,material(color,type));m.cas
 function buildGeometry(type,size,meta={}){
  const [x,y,z]=size;
  if(type==='sphere'){const m=mesh(new THREE.SphereGeometry(1,32,20),'#8996a6');m.scale.set(x/2,y/2,z/2);return m}
- if(type==='cylinder')return mesh(new THREE.CylinderGeometry(x/2,x/2,y,32),'#8996a6');
+ if(type==='cylinder'){const m=mesh(new THREE.CylinderGeometry(1,1,1,32),'#8996a6');m.scale.set(x/2,y,z/2);return m}
  if(type==='cone'){const m=mesh(new THREE.ConeGeometry(.5,1,32),'#8996a6');m.scale.set(x,y,z);return m}
  if(type==='torus'){const m=mesh(new THREE.TorusGeometry(.38,.12,18,48),'#8996a6');m.scale.set(x,y,z);return m}
  if(type==='capsule'){const m=mesh(new THREE.CapsuleGeometry(.5,1,8,24),'#8996a6');m.scale.set(x,y/2.0,z);return m}
@@ -154,7 +155,7 @@ function renderPhoto(){
  ctx.filter='brightness('+$('brightness').value+'%) contrast('+$('contrast').value+'%) saturate('+$('saturation').value+'%) blur('+$('blur').value+'px)';
  const dw=rotate%2?h:w,dh=rotate%2?w:h;ctx.drawImage(sourceImage,-dw/2,-dh/2,dw,dh);ctx.restore();ctx.filter='none';
  strokes.forEach(s=>{ctx.strokeStyle=s.color;ctx.lineWidth=s.size;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();s.points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke()});
- if(overlayText){ctx.font='bold '+Math.max(22,Math.round(w/22))+'px Arial';ctx.textAlign='center';ctx.lineWidth=Math.max(3,w/300);ctx.strokeStyle='#111';ctx.fillStyle='#fff';ctx.strokeText(overlayText,w/2,h*.88);ctx.fillText(overlayText,w/2,h*.88)}
+ if(overlayText){ctx.font='bold '+Math.max(22,Math.round(w/22))+'px Arial';ctx.textAlign='center';ctx.lineWidth=Math.max(3,w/300);ctx.strokeStyle='#111';ctx.fillStyle='#fff';ctx.strokeText(overlayText,w/2,h*.88);ctx.fillText(overlayText,w/2,h*.88)}if(cropRect){ctx.strokeStyle='#fff';ctx.lineWidth=Math.max(2,w/500);ctx.setLineDash([7,5]);ctx.strokeRect(cropRect.x,cropRect.y,cropRect.w,cropRect.h);ctx.setLineDash([])}
  if(cropRect){ctx.strokeStyle='#fff';ctx.lineWidth=Math.max(2,w/500);ctx.setLineDash([7,5]);ctx.strokeRect(cropRect.x,cropRect.y,cropRect.w,cropRect.h);ctx.setLineDash([])}
 }
 function openPhoto(){if(!selected){toast('Сначала выбери объект для текстуры');return}$('photoModal').classList.add('open');if(!sourceImage){ctx.fillStyle='#1b2633';ctx.fillRect(0,0,photoCanvas.width,photoCanvas.height);ctx.fillStyle='#9bb0c5';ctx.textAlign='center';ctx.font='22px Arial';ctx.fillText('Загрузи изображение справа',photoCanvas.width/2,photoCanvas.height/2)}}
