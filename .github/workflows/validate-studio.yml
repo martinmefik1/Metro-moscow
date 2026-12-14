@@ -1,0 +1,16 @@
+name: Validate MMS Studio
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check editor module syntax
+        run: node --input-type=module --check < web/editor.js
+      - name: Check required editor files
+        run: test -s index.html && test -s web/studio.html && test -s web/studio.css && test -s web/editor.js
