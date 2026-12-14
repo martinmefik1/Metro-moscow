@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "0.1.0",
+  "trains": [
+    {
+      "id": "81-717-714",
+      "name": "81-717/714 «Номерной»",
+      "status": "draft",
+      "massKg": null,
+      "maxSpeedKmh": null,
+      "sources": []
+    }
+  ],
+  "lines": [
+    {
+      "id": "demo-line",
+      "name": "Тестовый участок (демо)",
+      "stations": [
+        {
+          "id": "s1",
+          "name": "Станция А",
+          "distanceM": 0,
+          "dwellSec": 30
+        },
+        {
+          "id": "s2",
+          "name": "Станция Б",
+          "distanceM": 1400,
+          "dwellSec": 30
+        },
+        {
+          "id": "s3",
+          "name": "Станция В",
+          "distanceM": 2750,
+          "dwellSec": 30
+        }
+      ]
+    }
+  ]
+}
