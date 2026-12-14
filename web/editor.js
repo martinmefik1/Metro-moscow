@@ -22,7 +22,7 @@ const root=new THREE.Group(); root.name='MMS_Station_Root'; scene.add(root);
 const transform=new TransformControls(camera,renderer.domElement); scene.add(transform.getHelper()); transform.setMode('translate');
 transform.addEventListener('dragging-changed',e=>{orbit.enabled=!e.value;if(!e.value)dirty()});
 transform.addEventListener('objectChange',()=>{if(selected)$('saveStatus').textContent='● Есть изменения'});
-let selected=null, objects=[], drawing=false, drawPoints=[], drawLine=null, signalClock=0;
+let selected=null, objects=[], drawing=false, drawPoints=[], drawLine=null, signalClock=0, bulkLoading=false, stationReferenceInfo=null;
 const defs={
  platform:['Платформа',[120,.35,10],'#777e87'], wall:['Стена',[10,4,.35],'#b6b1a4'], column:['Колонна',[.65,3.8,.65],'#a7a9ad'],
  ceiling:['Потолок',[120,.3,10],'#596675'], stairs:['Лестница',[5,2.2,3],'#858d98'], escalator:['Эскалатор',[12,4,2.2],'#424d5a'],
@@ -55,7 +55,7 @@ function buildGeometry(type,size,meta={}){
 function setSignal(obj,state){
  const s=obj.userData.signal;if(!s)return;s.state=state;
  obj.traverse(o=>{if(o.isMesh&&o.userData.signalColor){const c=o.userData.signalColor,hex=c==='red'?'#ff293b':c==='yellow'?'#ffd33d':'#2de477',on=c===state;o.material=material(on?hex:'#27313b','emissive',.2,0);o.material.emissiveIntensity=on?2.8:.015}});
- if(selected===obj)renderInspector();dirty();
+ if(selected===obj&&!bulkLoading)renderInspector();dirty();
 }
 function restoreTexture(obj,data){
  const loader=new THREE.TextureLoader();loader.load(data,t=>{t.colorSpace=THREE.SRGBColorSpace;obj.traverse(o=>{if(o.isMesh&&!o.userData.signalColor){o.material=new THREE.MeshStandardMaterial({color:0xffffff,map:t,roughness:obj.userData.roughness??.75,metalness:obj.userData.metalness??0})}})},undefined,e=>console.warn('Texture restore failed',e));
@@ -64,7 +64,7 @@ function addObject(type,config={}){
  const d=defs[type]||defs.box,size=config.size||d[1],obj=buildGeometry(type,size,{customPoints:config.customPoints});
  obj.userData={id:config.id||'asset-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),type,label:config.label||d[0],size:[...size],color:config.color||d[2],materialType:config.materialType||'standard',roughness:config.roughness??.75,metalness:config.metalness??0,customPoints:config.customPoints||null,textureDataUrl:config.textureDataUrl||null,signal:config.signal|| (type==='signal'?{state:'red',mode:'manual',phase:0,remainingMs:3000,durationsMs:[3000,900,3000,900]}:null)};
  obj.name=obj.userData.label+' '+obj.userData.id;const p=config.position||[0,size[1]/2,0];obj.position.set(...p);if(config.rotation)obj.rotation.set(...config.rotation);if(config.scale)obj.scale.set(...config.scale);
- root.add(obj);objects.push(obj);if(obj.userData.signal)setSignal(obj,obj.userData.signal.state);if(obj.userData.textureDataUrl)restoreTexture(obj,obj.userData.textureDataUrl);select(obj);dirty();return obj;
+ root.add(obj);objects.push(obj);if(config.color){obj.traverse(o=>{if(o.isMesh&&!o.userData.signalColor&&o.material?.color)o.material.color.set(config.color)})}if(obj.userData.signal)setSignal(obj,obj.userData.signal.state);if(obj.userData.textureDataUrl)restoreTexture(obj,obj.userData.textureDataUrl);if(!bulkLoading){select(obj);dirty()}return obj;
 }
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function xyz(prefix,v){return '<div class="fieldrow">'+['X','Y','Z'].map((a,i)=>'<div class="field"><label>'+a+'</label><input id="'+prefix+i+'" type="number" step=".1" value="'+Number(v[i]).toFixed(2)+'"></div>').join('')+'</div>'}
@@ -78,7 +78,7 @@ function renderInspector(){
 }
 function select(obj){selected=obj;transform.detach();if(obj)transform.attach(obj);$('selectionLabel').textContent=obj?obj.userData.label:'Ничего не выбрано';renderInspector();refreshList()}
 function refreshList(){$('objectCount').textContent=objects.length+' объектов';$('objectList').innerHTML=objects.length?objects.map(o=>'<div class="object '+(o===selected?'active':'')+'" data-id="'+safe(o.userData.id)+'"><span>'+safe(o.userData.label)+'</span><small>'+safe(o.userData.type)+'</small></div>').join(''):'<div class="empty">Сцена пуста</div>';document.querySelectorAll('.object').forEach(el=>el.onclick=()=>select(objects.find(o=>o.userData.id===el.dataset.id)))}
-function dirty(){ $('saveStatus').textContent='● Есть изменения';refreshList() }
+function dirty(){ if(bulkLoading)return; $('saveStatus').textContent='● Есть изменения';refreshList() }
 function applyTransform(){
  if(!selected)return;const n=id=>Number($(id).value),sz=[n('size0'),n('size1'),n('size2')];
  if(sz.some(v=>!Number.isFinite(v)||v<=0||v>2000)){toast('Размеры должны быть от 0 до 2000 м');return}
@@ -126,11 +126,11 @@ renderer.domElement.addEventListener('pointerdown',e=>{
  let o=hits[0].object;while(o.parent&&o.parent!==root)o=o.parent;if(o.parent===root)select(o);
 });
 window.addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName))return;if(e.key==='Escape'&&drawing)stopDrawing();if(e.key==='Delete'||e.key==='Backspace')removeSelected();if(e.key.toLowerCase()==='w')setTransformMode('translate');if(e.key.toLowerCase()==='e')setTransformMode('rotate');if(e.key.toLowerCase()==='r')setTransformMode('scale')});
-function projectData(){return {format:'MMS-STATION',version:'1.2.0',unit:'meter',station:{name:$('stationName').value,platformLength:+$('platformLength').value,platformWidth:+$('platformWidth').value},objects:objects.map(o=>({id:o.userData.id,type:o.userData.type,label:o.userData.label,size:o.userData.size,color:o.userData.color,materialType:o.userData.materialType,roughness:o.userData.roughness,metalness:o.userData.metalness,customPoints:o.userData.customPoints,textureDataUrl:o.userData.textureDataUrl,signal:o.userData.signal,position:o.position.toArray(),rotation:o.rotation.toArray().slice(0,3),scale:o.scale.toArray()}))}}
+function projectData(){return {format:'MMS-STATION',version:'1.2.0',unit:'meter',station:{name:$('stationName').value,platformLength:+$('platformLength').value,platformWidth:+$('platformWidth').value},referenceInfo:stationReferenceInfo,objects:objects.map(o=>({id:o.userData.id,type:o.userData.type,label:o.userData.label,size:o.userData.size,color:o.userData.color,materialType:o.userData.materialType,roughness:o.userData.roughness,metalness:o.userData.metalness,customPoints:o.userData.customPoints,textureDataUrl:o.userData.textureDataUrl,signal:o.userData.signal,text:o.userData.text||null,position:o.position.toArray(),rotation:o.rotation.toArray().slice(0,3),scale:o.scale.toArray()}))}}
 function loadProject(data){
  if(data.format!=='MMS-STATION'||!Array.isArray(data.objects)||!data.station)throw Error('Это не пакет MMS-STATION');
- root.clear();objects=[];select(null);$('stationName').value=data.station.name||'Станция';$('platformLength').value=data.station.platformLength||120;$('platformWidth').value=data.station.platformWidth||10;
- data.objects.forEach(d=>{if(defs[d.type])addObject(d.type,d)});select(null);toast('Проект загружен');$('saveStatus').textContent='● Проект загружен';
+ root.clear();objects=[];selected=null;transform.detach();bulkLoading=true;stationReferenceInfo=data.referenceInfo||null;$('stationName').value=data.station.name||'Станция';$('platformLength').value=data.station.platformLength||120;$('platformWidth').value=data.station.platformWidth||10;
+ data.objects.forEach(d=>{if(defs[d.type])addObject(d.type,d)});bulkLoading=false;select(null);refreshList();toast('Проект загружен: '+objects.length+' объектов');$('saveStatus').textContent='● Проект загружен';
 }
 function saveLocal(){try{localStorage.setItem('mms-station-autosave',JSON.stringify(projectData()));$('saveStatus').textContent='● Сохранено локально';toast('Проект сохранён в браузере')}catch(e){toast('Переполнено локальное хранилище. Экспортируй ZIP.');console.warn(e)}}
 function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1800)}
@@ -145,6 +145,8 @@ async function exportPackage(){
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2600)}
 $('saveBtn').onclick=saveLocal;$('exportBtn').onclick=exportPackage;$('newBtn').onclick=()=>{if(!confirm('Создать новый проект? Несохранённые изменения будут потеряны.'))return;root.clear();objects=[];select(null);$('stationName').value='Новая станция';localStorage.removeItem('mms-station-autosave');dirty()};
 $('menuBtn').onclick=()=>$('leftPanel').classList.toggle('open');$('stationName').oninput=dirty;
+async function loadFeaturedStation(){try{const url='../data/stations/bulvar-dmitriya-donskogo.json';const response=await fetch(url);if(!response.ok)throw Error('HTTP '+response.status);const data=await response.json();loadProject(data)}catch(e){console.error(e);toast('Не удалось загрузить модель станции: '+e.message)}}
+$('loadBulvarBtn').onclick=loadFeaturedStation;
 $('importBtn').onclick=()=>$('fileInput').click();$('fileInput').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{loadProject(JSON.parse(await f.text()))}catch(err){toast('Ошибка импорта: '+err.message)}e.target.value=''};
 
 /* PHOTO LAB */
