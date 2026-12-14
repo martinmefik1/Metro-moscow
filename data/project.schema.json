@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/mms/project.schema.json",
+  "title": "Moscow Metro Simulator Project Data",
+  "type": "object",
+  "required": ["schemaVersion", "trains", "lines"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "0.1.0" },
+    "trains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "status", "sources"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "status": { "enum": ["draft", "researched", "verified", "measured"] },
+          "massKg": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+          "maxSpeedKmh": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+          "sources": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": true
+      }
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "stations"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "stations": { "type": "array", "items": { "type": "object" } }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}
