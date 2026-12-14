@@ -93,7 +93,7 @@ function addObject(type,custom={}){
  if(geometry.isObject3D)obj=geometry;else obj=new THREE.Mesh(geometry,mat(custom.color||d.color,custom.materialType||'standard'));
  if(obj.isMesh){obj.castShadow=true;obj.receiveShadow=true}
  obj.traverse?.(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
- obj.userData={id:custom.id||'obj-'+idCounter++,type,label:custom.label||d.label,size:[...size],color:custom.color||d.color,materialType:custom.materialType||'standard'};
+ obj.userData={id:custom.id||'obj-'+Date.now()+'-'+idCounter++,type,label:custom.label||d.label,size:[...size],color:custom.color||d.color,materialType:custom.materialType||'standard'};
  obj.name=obj.userData.label+' '+obj.userData.id;
  const pos=custom.position||[0,size[1]/2,0];obj.position.set(...pos);
  if(custom.rotation)obj.rotation.set(...custom.rotation);
